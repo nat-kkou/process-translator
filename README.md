@@ -208,4 +208,4 @@ Licensed under MIT. See LICENSE.
 
 Built by Yingyi Nathalie Lyu as part of an exploration of how Learning Experience Design principles can make AI tools more legible to non-engineering users. The skill itself is small. The real artifact is the question it asks: *what would it look like to design AI tools whose primary user-success metric is the user's growing autonomy from them?*
 
-— [LinkedIn](https://linkedin.com/in/yingyi-lyu-0833692a0) · [Portfolio](https://eomikk915a40e.myportfolio.com) · [Email](yingyi.lyu@mail.mcgill.ca)
+— [LinkedIn](https://linkedin.com/in/yingyi-lyu-0833692a0) · [Portfolio](https://eomikk915a40e.myportfolio.com)
