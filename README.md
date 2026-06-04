@@ -6,6 +6,91 @@ Internal name: **Landing Pad** — for the feeling we're designing toward. When 
 
 ---
 
+## Example output
+
+Imagine Sarah, an admissions officer at a small university. She has two spreadsheets — `applicants.csv` (student information) and `programs.csv` (program assignments). She wants Claude to merge them, filter for applicants who paid the deposit, sort by program, and save the result.
+
+**Sarah's request:**
+
+> Hi Claude — combine these two spreadsheets (applicants.csv and programs.csv) by student ID. Keep only the ones who paid the deposit, sort by program, save as a new file called admitted_by_program.csv, and tell me how many we have in each program.
+
+### Without process-translator
+
+Claude might reply:
+
+> Done. I've merged the files on student_id, filtered for deposit_paid=True, sorted by program, and saved to admitted_by_program.csv. Program counts: Computer Science 23, Education 17, Business 31 (total: 71 admitted).
+
+Sarah has her result, but no idea what just happened. Are her original files intact? Where did the new file go? What does "merged on student_id" actually mean? If something went wrong, how would she even know?
+
+### With process-translator
+
+Claude first asks how Sarah wants to follow along:
+
+> Quick heads-up — this will involve a few behind-the-scenes steps (file changes, data processing, etc.). How would you like to follow along?
+>
+> - **Walk me through as you go** — I'll explain each step as I do it
+> - **Summarize at the end** — I'll do the work first, then explain what happened
+> - **Skip explanations** — just deliver the result
+>
+> Whatever you pick, I'll stick with it for this conversation.
+
+Sarah picks **Walk me through as you go.** Claude then executes the task with inline narration:
+
+---
+
+**Step 1: Looked at both files.**
+
+I just read `applicants.csv` and `programs.csv` (without changing them). `applicants.csv` has 142 rows of student info; `programs.csv` has 142 rows of program assignments. Both files share a `student_id` column — that's what I'll use to match them up.
+
+> *In a non-AI workflow, this is like spreading two stacks of forms out side by side to confirm they can be cross-referenced.*
+
+**Step 2: Merged the two files by student ID.**
+
+I joined the two tables horizontally — every student's row now contains both their personal info and their program assignment. The result is a 142-row table held in memory; nothing saved yet.
+
+> *This is what VLOOKUP does in Excel, or what you'd do by hand-matching two printed lists row by row.*
+
+**Step 3: Filtered out applicants who hadn't paid the deposit.**
+
+I removed every row where `deposit_paid` is False. 71 students remain.
+
+> *Like pulling the unpaid forms out of the stack and setting them aside.*
+
+**Step 4: Sorted by program.**
+
+The 71 remaining rows are now in alphabetical order by program, so students in the same program sit together.
+
+> *Like rearranging the stack into alphabetical groups.*
+
+**Step 5: Saved the result as a new file.**
+
+I saved the processed table as `admitted_by_program.csv` in the same folder you ran the command from. **Your two original files are untouched** — they're still exactly as they were.
+
+> *Like opening a fresh document for the clean version while keeping the original two filed away.*
+
+**Step 6: Counted students per program.**
+
+- Computer Science: 23
+- Education: 17
+- Business: 31
+- **Total: 71**
+
+Done. If anything looks off, tell me which step and we'll check that one specifically.
+
+---
+
+### What Sarah now has
+
+1. The result she asked for.
+2. A readable record of *what just happened*, in her language.
+3. An analog for each step, tying each AI action to a workflow she already knows.
+4. Explicit confirmation that her original files weren't touched — the quiet anxiety most non-technical users carry into any AI interaction.
+5. A clear way to debug. ("Tell me which step.")
+
+No external system is watching Sarah's work. No telemetry, no logging, no surveillance. Everything that builds her mental model happens inside the conversation, in plain text, on her terms. This is what *process transparency without surveillance* looks like in practice.
+
+---
+
 ## The problem
 
 Non-engineering staff are increasingly using AI tools — often by following tutorials they found online without fully understanding what each step does. They type an instruction, the AI executes, files get modified, data gets processed, the result appears. The user can see the result but not the work. There is no visible mouse moving on a screen, no documents being passed between hands, no familiar choreography to anchor what just happened in the user's existing mental model of work.
@@ -119,6 +204,8 @@ in Word, sorting CRM records by hand"].
 
 ## License and contact
 
-[To be filled in based on portfolio context — typically MIT for an open portfolio piece, or "all rights reserved" for a private demonstration.]
+Licensed under MIT. See LICENSE.
 
-Built by Nathalie Lyu as part of an exploration of how Learning Experience Design principles can make AI tools more legible to non-engineering users. The skill itself is small. The real artifact is the question it asks: *what would it look like to design AI tools whose primary user-success metric is the user's growing autonomy from them?*
+Built by Yingyi Nathalie Lyu as part of an exploration of how Learning Experience Design principles can make AI tools more legible to non-engineering users. The skill itself is small. The real artifact is the question it asks: *what would it look like to design AI tools whose primary user-success metric is the user's growing autonomy from them?*
+
+— [LinkedIn](https://linkedin.com/in/yingyi-lyu-0833692a0) · [Portfolio](https://eomikk915a40e.myportfolio.com) · [Email](yingyi.lyu@mail.mcgill.ca)
